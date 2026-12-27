@@ -31,7 +31,7 @@ vim.lsp.config('lua_ls', {
         })
     end,
     on_attach = function()
-        local keymap = require('keymap')
+        local keymap = require 'keymap'
         keymap.bind_lsp_commands()
         keymap.bind_debug_commands()
     end,
@@ -74,8 +74,9 @@ roslyn.setup {
 }
 
 vim.lsp.config('roslyn', {
-    on_attach = function()
-        local keymap = require('keymap')
+    on_attach = function(client)
+        client.server_capabilities.diagnosticProvider = { workspaceDiagnostics = true }
+        local keymap = require 'keymap'
         keymap.bind_lsp_commands()
         -- Debugging or testing has nothing to do with LSP, but it really is easier
         -- to bundle these options together.
