@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+# query-knowledge: passthrough for gqlite (sqlite + graphqlite extension).
+# The executable is not shipped with the skill; it is restored on first use
+# from the latest GitHub release of colliery-io/graphqlite.
+
+set -euo pipefail
+
+BIN_DIR="$(cd "$(dirname "$0")" && pwd)"
+CACHE="$BIN_DIR/.cache/gqlite"
+
+if [ ! -x "$CACHE" ]; then
+    ASSET="gqlite-$(uname -s | tr 'A-Z' 'a-z')-$(uname -m)"
+    mkdir -p "$(dirname "$CACHE")"
+    curl -fsSL -o "$CACHE" "https://github.com/colliery-io/graphqlite/releases/latest/download/$ASSET"
+    chmod +x "$CACHE"
+fi
+
+exec "$CACHE" "$@"

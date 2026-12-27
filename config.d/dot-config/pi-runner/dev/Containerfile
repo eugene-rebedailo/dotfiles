@@ -1,0 +1,2 @@
+# No changes to ENV of the container
+FROM base

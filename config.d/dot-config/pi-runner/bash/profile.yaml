@@ -1,0 +1,4 @@
+name: bash
+base: base
+description: "Profile for building bash tools, like the very tool running this profile."
+bindmounts: []

@@ -1,0 +1,11 @@
+name: base
+description: "Default shipped base profile"
+home: /home/gemling_legionaire
+bindmounts: [
+  "assets/AGENTS.md:/home/gemling_legionaire/.pi/agent/AGENTS.md:ro",
+  "assets/instructions/00-GLOBAL.md:/home/gemling_legionaire/.pi/agent/instructions/00-GLOBAL.md:ro",
+  "assets/instructions/10-ENVIRONMENT.md:/home/gemling_legionaire/.pi/agent/instructions/10-ENVIRONMENT.md:ro",
+  "assets/instructions/99-AFTER-START.md:/home/gemling_legionaire/.pi/agent/instructions/99-AFTER-START.md:ro",
+  "assets/models.json:/home/gemling_legionaire/.pi/agent/models.json:ro",
+  "assets/settings.json:/home/gemling_legionaire/.pi/agent/settings.json:ro"
+]

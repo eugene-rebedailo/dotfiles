@@ -1,0 +1,27 @@
+FROM docker.io/archlinux:latest
+
+ARG USERNAME=gemling_legionaire
+
+RUN pacman -Syu --noconfirm && \
+    pacman -S --noconfirm \
+    git \
+    curl \
+    ripgrep \
+    fd \
+    go-yq \
+    nodejs \
+    npm \
+    && rm -rf /var/lib/pacman/pkg/*
+
+RUN useradd --create-home --shell /bin/bash ${USERNAME}
+RUN setcap cap_net_raw+p /usr/bin/ping
+USER ${USERNAME}
+RUN mkdir ~/src
+
+RUN curl -fsSL https://pi.dev/install.sh | sh
+
+WORKDIR /home/${USERNAME}/
+ENV HOME=/home/${USERNAME}
+ENV PATH="${HOME}/.pi/agent/bin:${PATH}"
+
+CMD ["pi"]

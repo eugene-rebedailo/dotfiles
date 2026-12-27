@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Eugene Rebedailo <marengohue@irrelephant.io>
+#
+# SPDX-License-Identifier: 0BSD
+
+name: bevy
+base: dev 
+description: "Profile for developing Bevy (v0.20) games in Rust. Installs the Rust toolchain, clang, and the mold linker, plus Bevy's documented Arch link-time deps. Build-only: the game artefact is not run inside the container."
+bindmounts: []

@@ -1,0 +1,22 @@
+FROM dev
+
+USER root
+
+RUN pacman -Syu --noconfirm && \
+    pacman -S --noconfirm \
+    rust \
+    cargo \
+    rustup \
+    clang \
+    mold \
+    pkgconf \
+    libx11 \
+    libxcursor \
+    libxi \
+    libxrandr \
+    alsa-lib \
+    && rm -rf /var/lib/pacman/pkg/*
+
+USER gemling_legionaire
+
+RUN rustup default stable

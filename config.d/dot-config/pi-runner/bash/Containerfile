@@ -1,0 +1,12 @@
+FROM base
+
+# base left us at the non-root user; pacman needs root, and the layer must
+# hand back the non-root USER afterwards so the final image keeps it.
+USER root
+RUN pacman -Syu --noconfirm && \
+    pacman -S --noconfirm \
+    # go-yq is needed to develop pi-workspace
+    go-yq \
+    podman \
+    && rm -rf /var/lib/pacman/pkg/*
+USER gemling_legionaire

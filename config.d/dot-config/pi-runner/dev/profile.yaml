@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Eugene Rebedailo <marengohue@irrelephant.io>
+#
+# SPDX-License-Identifier: 0BSD
+
+name: dev
+base: base
+description: "Profile injecting additional global developer instructions into PI runtime."
+bindmounts: [
+  "assets/instructions/50-STRATEGY.md:/home/gemling_legionaire/.pi/agent/instructions/50-STRATEGY.md:ro",
+  "assets/global-refs/DOC-STRUCTURE.md:/home/gemling_legionaire/.pi/agent/global-refs/DOC-STRUCTURE.md:ro",
+  "assets/global-refs/CONCEPT.md:/home/gemling_legionaire/.pi/agent/global-refs/CONCEPT.md:ro",
+  "assets/skills/strategise:/home/gemling_legionaire/.pi/agent/skills/strategise:ro",
+]
